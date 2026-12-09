@@ -1,13 +1,33 @@
 [all]
-09353037104 | testuser
+09126756845 | Iman
+09353037104 | shobey moshashaee
+09307178808 | parsa gheiratian
+09102446791 | Hasan Alizadeh
 
 [devops]
-0911111111 | testuser
+09102446791 | Hasan Alizadeh
+09126756845 | Iman
 
 [cloud]
+09353037104 | shobey moshashaee
+09307178808 | parsa gheiratian
 
 [web]
+09353037104 | shobey moshashaee
 
 [noc]
 
+[managers]
+
+[rouzbeh]
+
+[providers]
+{"teams": ["*"], "kind": "sms", "url": "https://api.kavenegar.com/v1/REPLACEME/sms/send.json", "headers": {}}
+{"teams": ["devops"], "kind": "webhook", "url": "https://chat.abalon.cloud/hooks/REPLACEME", "headers": {}}
+{"teams": ["cloud"], "kind": "webhook", "url": "https://chat.abalon.cloud/hooks/REPLACEME", "headers": {}}
+
 [sms_provider]
+
+[setting]
+nodata=disable
+executionerror=disable

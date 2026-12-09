@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  sms-abalon:
+    build: .
+    container_name: sms-abalon
+    restart: always
+    ports:
+      - "5001:5000"   # host:container
+    volumes:
+      - ./numbers.txt:/app/numbers.txt   # persist numbers.txt
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_RUN_HOST=0.0.0.0
+      - FLASK_RUN_PORT=5000
+

@@ -6,101 +6,33 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <style>
-    body {
-      background-color: #121212;
-      color: #ffffff;
-    }
-
-    /* Accordion styling */
-    .accordion-button {
-      background-color: #1f1f1f;
-      color: #ffffff !important;
-      border: 1px solid #444;
-    }
-    .accordion-button:hover {
-      background-color: #2a2a2a;
-    }
-    .accordion-body {
-      background-color: #1a1a1a;
-      border: 1px solid #444;
-    }
-    .accordion-item {
-      border: none;
-    }
-
-    /* List styling */
-    .list-group-item {
-      background-color: #1e1e1e;
-      color: #ffffff !important;
-      border: 1px solid #444;
-    }
-    .list-group-item:hover {
-      background-color: #333;
-    }
-
-    /* Buttons */
+    body { background-color: #121212; color: #ffffff; }
+    .accordion-button { background-color: #1f1f1f; color: #ffffff !important; border: 1px solid #444; }
+    .accordion-button:hover { background-color: #2a2a2a; }
+    .accordion-body { background-color: #1a1a1a; border: 1px solid #444; }
+    .accordion-item { border: none; }
+    .list-group-item { background-color: #1e1e1e; color: #ffffff !important; border: 1px solid #444; }
+    .list-group-item:hover { background-color: #333; }
     .btn-success { background-color: #28a745; border: none; }
     .btn-success:hover { background-color: #218838; }
     .btn-danger { background-color: #dc3545; border: none; }
     .btn-danger:hover { background-color: #bb2d3b; }
     .btn-primary { background-color: #0dcaf0; border: none; }
     .btn-primary:hover { background-color: #0bb5d4; }
-
-    /* Force ALL text white */
     body, .accordion-button, .accordion-body, .list-group-item,
     .form-label, .form-control, .card-body, .card-header,
     small, code, .modal-content, .modal-body, .modal-title {
       color: #ffffff !important;
     }
-
     .text-muted { color: #ffffff !important; }
     ::placeholder { color: #cccccc !important; opacity: 1; }
-
-    .form-control:disabled, .form-control[readonly] {
-      background-color: #2a2a2a;
-      color: #ffffff !important;
-    }
-
-    .card-header {
-      background: #1f1f1f;
-      color: #ffffff !important;
-      font-weight: bold;
-    }
-
-    .modal-content {
-      background-color: #1e1e1e;
-      border: 1px solid #444;
-    }
-
-    /* Code + pre wrapping inside modal */
-    code, pre {
-      background-color: #1e1e1e;
-      padding: 4px 6px;
-      border-radius: 4px;
-      font-family: monospace;
-      font-size: 0.9em;
-      color: #0dcaf0;
-      display: block;
-      word-wrap: break-word;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      max-width: 100%;
-    }
-
-    pre {
-      background: #222;
-      padding: 6px;
-      border-radius: 4px;
-      max-height: 200px;
-      overflow: auto;
-      color: #ffffff;
-    }
-
-    /* Fix for textarea visibility */
-    textarea.form-control {
-      background-color: #1e1e1e !important;
-      color: #ffffff !important;
-    }
+    .form-control:disabled, .form-control[readonly] { background-color: #2a2a2a; color: #ffffff !important; }
+    .card-header { background: #1f1f1f; color: #ffffff !important; font-weight: bold; }
+    .modal-content { background-color: #1e1e1e; border: 1px solid #444; }
+    code, pre { background-color: #1e1e1e; padding: 4px 6px; border-radius: 4px; font-family: monospace; font-size: 0.9em; color: #0dcaf0; display: block; word-wrap: break-word; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+    pre { background: #222; padding: 6px; border-radius: 4px; max-height: 200px; overflow: auto; color: #ffffff; }
+    textarea.form-control, select.form-select { background-color: #1e1e1e !important; color: #ffffff !important; }
+    .form-switch .form-check-input { cursor: pointer; }
   </style>
 </head>
 <body>
@@ -110,7 +42,9 @@
   <!-- Top bar -->
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h1>📡 Grafana SMS Alert Manager</h1>
-    <button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#providersModal">⚙️ SMS Providers</button>
+    <div class="d-flex gap-2">
+      <button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#providersModal">⚙️ Providers</button>
+    </div>
   </div>
 
   <!-- Teams Accordion -->
@@ -124,8 +58,7 @@
           TEAM {{ team.upper() }}
         </button>
       </h2>
-      <div id="collapse-{{ team }}" class="accordion-collapse collapse"
-           aria-labelledby="heading-{{ team }}">
+      <div id="collapse-{{ team }}" class="accordion-collapse collapse" aria-labelledby="heading-{{ team }}">
         <div class="accordion-body">
           {% if numbers %}
           <ul class="list-group list-group-flush mb-3">
@@ -147,13 +80,11 @@
           <form method="post" action="{{ url_for('add_number', team=team) }}" class="row g-3">
             <div class="col-md-4">
               <label class="form-label">Number</label>
-              <input type="text" name="number" class="form-control bg-dark"
-                     placeholder="Enter phone number" required>
+              <input type="text" name="number" class="form-control bg-dark" placeholder="Enter phone number" required>
             </div>
             <div class="col-md-6">
               <label class="form-label">Description</label>
-              <input type="text" name="desc" class="form-control bg-dark"
-                     placeholder="e.g. John Doe - Oncall">
+              <input type="text" name="desc" class="form-control bg-dark" placeholder="e.g. John Doe - Oncall">
             </div>
             <div class="col-md-2 d-grid align-items-end">
               <button class="btn btn-success mt-auto">Add</button>
@@ -176,13 +107,49 @@
         <div class="mb-3">
           <label class="form-label">Custom Template</label>
           <textarea name="template" rows="4" class="form-control"
-                    placeholder="{status} {summary}">{{ template if template else '' }}</textarea>
-          <small>Leave empty to use default: <code>{status} {summary}</code></small>
+            placeholder="{emoji} status: {status}\nsummary: {summary}">{% if template %}{{ template }}{% else %}{{ "{emoji} status: {status}\nsummary: {summary}" }}{% endif %}</textarea>
+          <small>
+            Placeholders:
+            <code>{emoji}</code>,
+            <code>{status}</code>,
+            <code>{status_with_emoji}</code>,
+            <code>{summary}</code>,
+            <code>{description}</code>,
+            <code>{alertname}</code>
+          </small>
         </div>
         <button class="btn btn-primary">Save Template</button>
       </form>
     </div>
   </div>
+
+  <!-- Alert Filters (SMS only) -->
+  <div class="card shadow-lg bg-dark border-0 mt-4">
+    <div class="card-header">Alert Filters (SMS only)</div>
+    <div class="card-body">
+      <form method="post" action="{{ url_for('set_settings') }}">
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input" type="checkbox" id="sendNoData" name="nodata"
+                 {% if settings.send_nodata %}checked{% endif %}>
+          <label class="form-check-label" for="sendNoData">
+            Send SMS for <code>DatasourceNoData</code> alerts
+          </label>
+        </div>
+        <div class="form-check form-switch mb-3">
+          <input class="form-check-input" type="checkbox" id="sendError" name="executionerror"
+                 {% if settings.send_executionerror %}checked{% endif %}>
+          <label class="form-check-label" for="sendError">
+            Send SMS for <code>DatasourceError</code> alerts
+          </label>
+        </div>
+        <small class="text-muted d-block mb-3">
+          Off = <b>mute</b> for SMS. Webhook integrations still receive all alerts.
+        </small>
+        <button class="btn btn-primary">Save Filters</button>
+      </form>
+    </div>
+  </div>
+
 </div>
 
 <!-- Providers Modal -->
@@ -190,7 +157,7 @@
   <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header border-0">
-        <h5 class="modal-title" id="providersModalLabel">⚙️ SMS Providers</h5>
+        <h5 class="modal-title" id="providersModalLabel">⚙️ Providers</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
@@ -199,16 +166,23 @@
         <ul class="list-group list-group-flush mb-3">
           {% for p in providers %}
           <li class="list-group-item">
-            <div class="d-flex justify-content-between align-items-start">
-              <div class="me-3 w-100">
-                <div><b>Provider URL:</b></div>
-                <code>{{ p.url if p is mapping else p }}</code>
+            <div class="d-flex justify-content-between align-items-start gap-3">
+              <div class="w-100">
+                <div class="mb-1"><b>Provider URL:</b> <code>{{ p.url }}</code></div>
+                <div class="mb-1"><b>Kind:</b> <code>{{ p.kind }}</code></div>
+                <div class="mb-2">
+                  <b>Teams:</b>
+                  {% if "*" in p.teams %}
+                    <code>* (all)</code>
+                  {% else %}
+                    {% for t in p.teams %}<code class="me-1">{{ t }}</code>{% endfor %}
+                  {% endif %}
+                </div>
                 {% if p.headers %}
-                <div class="mt-2"><b>Headers:</b></div>
+                <div><b>Headers:</b></div>
                 <pre>
-                {% for key, value in p.headers.items() %}
-                  "{{ key }}": "{% if 'authorization' in key.lower() %}*****{% else %}{{ value }}{% endif %}"
-                {% endfor %}
+{% for k, v in p.headers.items() %}"{{ k }}": "{{ v }}"
+{% endfor %}
                 </pre>
                 {% endif %}
               </div>
@@ -228,13 +202,40 @@
           <div class="col-md-8">
             <label class="form-label">Provider URL</label>
             <input type="text" name="url" class="form-control bg-dark"
-                   placeholder="https://api.example.com/sms/send" required>
+                   placeholder="https://.../sms/send  OR  https://.../hooks/..." required>
           </div>
           <div class="col-md-4">
             <label class="form-label">Headers (JSON, optional)</label>
             <input type="text" name="headers" class="form-control bg-dark"
                    placeholder='{"Authorization": "Bearer token"}'>
           </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Kind</label>
+            <select name="kind" class="form-select bg-dark">
+              <option value="auto" selected>Auto-detect</option>
+              <option value="sms">SMS</option>
+              <option value="webhook">Webhook (Slack/Rocket.Chat)</option>
+            </select>
+          </div>
+
+          <div class="col-md-8">
+            <label class="form-label">Apply to Teams</label>
+            <div class="d-flex flex-wrap gap-2">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="team_all_star" name="teams" value="*">
+                <label class="form-check-label" for="team_all_star">* (all)</label>
+              </div>
+              {% for t in all_teams %}
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="team_{{ t }}" name="teams" value="{{ t }}">
+                <label class="form-check-label" for="team_{{ t }}">{{ t.upper() }}</label>
+              </div>
+              {% endfor %}
+            </div>
+            <small class="text-muted">Select <b>*</b> for all teams, or check specific teams.</small>
+          </div>
+
           <div class="col-12">
             <button class="btn btn-success w-100">Add Provider</button>
           </div>
@@ -254,23 +255,21 @@
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
-        <p>You can customize the SMS alert format using placeholders:</p>
+        <p>Build your message with these placeholders:</p>
         <ul>
-          <li><code>{status}</code> → shows alert status (firing/resolved)</li>
-          <li><code>{summary}</code> → shows the alert summary</li>
-          <li><code>{description}</code> → optional description if available</li>
-          <li><code>{alertname}</code> → name of the alert rule</li>
+          <li><code>{emoji}</code> → 🚨 / ✅</li>
+          <li><code>{status}</code> → normalized state (firing, alerting, ok, resolved, ...)</li>
+          <li><code>{status_with_emoji}</code> → convenience join (e.g., “🚨 firing”)</li>
+          <li><code>{summary}</code>, <code>{description}</code>, <code>{alertname}</code></li>
         </ul>
         <h6>Examples:</h6>
         <div class="bg-dark p-3 rounded">
-          <p><b>Short SMS:</b><br>
-          <code>{status} {summary}</code><br>
-          → <i>resolved Instance1 CPU above 90%</i></p>
-          <p><b>Detailed SMS:</b><br>
-          <code>{status} - {alertname}: {summary} | Info: {description}</code><br>
-          → <i>firing - CPU_Alert: CPU above 90% | Info: Host overloaded</i></p>
+          <p><b>Short:</b><br>
+          <code>{status_with_emoji}\nsummary: {summary}</code></p>
+          <p><b>Labeled:</b><br>
+          <code>{emoji} status: {status}\nsummary: {summary}</code></p>
         </div>
-        <p class="mt-3">⚠️ Keep SMS short for better delivery (&lt;160 chars). Long templates may split into multiple messages.</p>
+        <p class="mt-3">⚠️ Keep SMS short (&lt;160 chars) to avoid splitting.</p>
       </div>
       <div class="modal-footer border-0">
         <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
